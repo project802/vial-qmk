@@ -3,3 +3,9 @@ CUSTOM_MATRIX = lite
 SRC += matrix.c
 
 DEBOUNCE = 40
+
+# 12 MHz crystal * 100 / 5 / 5 = 48 MHz system clock; USB remains at 48 MHz.
+OPT_DEFS += -DSYS_CLK_KHZ=48000
+OPT_DEFS += -DPLL_SYS_VCO_FREQ_KHZ=1200000
+OPT_DEFS += -DPLL_SYS_POSTDIV1=5
+OPT_DEFS += -DPLL_SYS_POSTDIV2=5
